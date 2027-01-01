@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>blin404.net — Agentes IA, n8n y Make</title>
+  <meta name="description" content="Laboratorio visual estilo macOS en blin404.net para explorar agentes de IA y escenarios en n8n, Make y otras plataformas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop-backdrop" aria-hidden="true"></div>
+
+  <div class="desktop-shell">
+    <!-- Single cohesive macOS-inspired window -->
+    <div class="mac-window" role="application" aria-label="blin404.net">
+      <!-- Unified Titlebar / Toolbar -->
+      <header class="mac-titlebar">
+        <div class="titlebar-left">
+          <div class="traffic-lights" aria-hidden="true">
+            <span class="tl red"></span>
+            <span class="tl yellow"></span>
+            <span class="tl green"></span>
+          </div>
+          <button id="sidebarToggle" class="tb-icon-btn mobile-only" type="button" aria-label="Mostrar barra lateral">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <line x1="9" y1="4" x2="9" y2="20"></line>
+            </svg>
+          </button>
+          <span class="window-title"><strong>blin404</strong>.net</span>
+        </div>
+
+        <div class="titlebar-center">
+          <div class="mac-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input id="searchInput" type="search" placeholder="Buscar agentes, n8n, Make, RAG…" autocomplete="off" aria-label="Buscar en blin404.net" />
+            <button id="clearSearch" class="search-clear" type="button" aria-label="Limpiar búsqueda" hidden>&times;</button>
+          </div>
+        </div>
+
+        <div class="titlebar-right">
+          <div class="segmented view-seg" role="group" aria-label="Vista del catálogo">
+            <button id="viewGridBtn" class="seg-btn active" type="button" data-view="grid" title="Vista de cuadrícula" aria-label="Vista de cuadrícula">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.2"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.2"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.2"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.2"></rect>
+              </svg>
+            </button>
+            <button id="viewListBtn" class="seg-btn" type="button" data-view="list" title="Vista de lista" aria-label="Vista de lista">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <circle cx="4" cy="6" r="1"></circle>
+                <circle cx="4" cy="12" r="1"></circle>
+                <circle cx="4" cy="18" r="1"></circle>
+              </svg>
+            </button>
+          </div>
+
+          <button id="themeToggle" class="tb-icon-btn" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar aspecto">
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main split-view body -->
+      <div class="mac-body">
+        <!-- Clean macOS-style Sidebar (no numbers, no irrelevant options) -->
+        <aside id="macSidebar" class="mac-sidebar" aria-label="Barra lateral">
+          <nav class="sb-nav">
+            <button class="sb-item active" type="button" data-nav="hub">
+              <span class="sb-icon blue" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path></svg>
+              </span>
+              <span class="sb-label">Inicio</span>
+            </button>
+            <button class="sb-item" type="button" data-nav="catalog" data-category="agentes">
+              <span class="sb-icon green" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9Z"></path></svg>
+              </span>
+              <span class="sb-label">Agentes de IA</span>
+            </button>
+            <button class="sb-item" type="button" data-nav="catalog" data-category="n8n">
+              <span class="sb-icon coral" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.3"></circle><circle cx="18" cy="7" r="2.3"></circle><circle cx="18" cy="17" r="2.3"></circle><path d="M8.2 11.2 15.8 8"></path><path d="M8.2 12.8 15.8 16"></path></svg>
+              </span>
+              <span class="sb-label">n8n</span>
+            </button>
+            <button class="sb-item" type="button" data-nav="catalog" data-category="make">
+              <span class="sb-icon purple" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 8.5 21 15.5 12 21 3 15.5 3 8.5 12 3"></polygon></svg>
+              </span>
+              <span class="sb-label">Make</span>
+            </button>
+            <button class="sb-item" type="button" data-nav="games">
+              <span class="sb-icon pink" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="4"></rect><line x1="6.5" y1="12.5" x2="10.5" y2="12.5"></line><line x1="8.5" y1="10.5" x2="8.5" y2="14.5"></line><circle cx="15.5" cy="11.5" r="0.9" fill="currentColor"></circle><circle cx="17.8" cy="13.5" r="0.9" fill="currentColor"></circle></svg>
+              </span>
+              <span class="sb-label">Juegos</span>
+            </button>
+
+            <div class="sb-divider" aria-hidden="true"></div>
+
+            <a class="sb-item sb-external" href="https://github.com/bliN404" target="_blank" rel="noopener noreferrer">
+              <span class="sb-icon dark" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </span>
+              <span class="sb-label">GitHub</span>
+              <span class="sb-ext-arrow" aria-hidden="true">↗</span>
+            </a>
+          </nav>
+
+          <div class="sb-footer">
+            <span class="online-dot" aria-hidden="true"></span>
+            <span>blin404.net</span>
+          </div>
+        </aside>
+
+        <!-- Primary workspace pane -->
+        <main class="mac-content" id="mainPane">
+          <!-- VIEW 0: PERSONAL HUB (Landing) -->
+          <section id="viewHub" class="view-pane">
+            <div class="hub-profile-card">
+              <div class="hub-avatar" aria-hidden="true">b4</div>
+              <div class="hub-identity">
+                <span class="hub-status"><span class="online-dot" aria-hidden="true"></span> Portfolio público · solo lectura</span>
+                <h1 id="hubName">blin404.net</h1>
+                <p id="hubBio">Proyectos con agentes de IA, escenarios en n8n y Make y enlaces a mis perfiles — todo reunido en un solo lugar para consultar.</p>
+                <div class="hub-actions">
+                  <button id="copySiteLinkBtn" class="mac-btn primary" type="button">Copiar enlace</button>
+                  <button class="mac-btn" type="button" data-go-nav="catalog" data-go-cat="todas">Explorar proyectos</button>
+                  <button class="mac-btn" type="button" data-go-nav="games">Jugar demos</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="hub-section">
+              <div class="hub-section-head">
+                <h2>Perfiles</h2>
+              </div>
+              <div id="socialGrid" class="social-grid"></div>
+            </div>
+
+            <div class="hub-section">
+              <div class="hub-section-head">
+                <h2>Proyectos y automatizaciones</h2>
+                <span class="hub-hint">Vista de solo lectura · pulsa cualquier bloque para ver los detalles.</span>
+              </div>
+              <div id="hubProjectsGrid" class="hub-projects-grid"></div>
+            </div>
+
+            <button class="games-banner" type="button" data-go-nav="games">
+              <div class="games-banner-left">
+                <span class="app-tile agentes">IA</span>
+                <div>
+                  <strong>Juegos creados con IA</strong>
+                  <span>3 minijuegos jugables aquí mismo (Serpiente 404, Reflejos y Memoria de nodos).</span>
+                </div>
+              </div>
+              <span class="games-banner-cta">Abrir Juegos →</span>
+            </button>
+          </section>
+
+          <!-- VIEW 0.5: GAMES ARCADE -->
+          <section id="viewGames" class="view-pane" hidden>
+            <div id="gamesGalleryWrap">
+              <div class="pane-header">
+                <div>
+                  <h1>Juegos</h1>
+                  <p>Colección de minijuegos y experimentos creados con inteligencia artificial, jugables directamente en el navegador. Nuevos títulos se van añadiendo aquí.</p>
+                </div>
+                <span class="count-pill">3 jugables</span>
+              </div>
+              <div id="gamesGrid" class="games-grid"></div>
+            </div>
+
+            <div id="gameStage" class="game-stage" hidden>
+              <div class="stage-topbar">
+                <button id="backToGamesBtn" class="mac-btn" type="button">← Juegos</button>
+                <div class="stage-stats">
+                  <span class="stage-stat">Actual: <strong id="activeGameScore">—</strong></span>
+                  <span class="stage-stat">Récord: <strong id="activeGameBest">—</strong></span>
+                </div>
+                <button id="restartGameBtn" class="mac-btn" type="button">Reiniciar</button>
+              </div>
+              <div class="stage-card">
+                <h2 id="activeGameTitle">Juego</h2>
+                <p id="activeGameSub"></p>
+                <div id="gameMount" class="game-mount"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 1: CATALOG -->
+          <section id="viewCatalog" class="view-pane" hidden>
+            <div class="pane-header">
+              <div>
+                <h1 id="paneTitle">Todas las arquitecturas</h1>
+                <p id="paneSubtitle">Explora opciones de agentes de IA, escenarios en n8n, Make y otras rutas. Pulsa cualquiera para abrir su ficha en el inspector.</p>
+              </div>
+              <div class="catalog-controls-right">
+                <div class="segmented" id="levelFilter" role="group" aria-label="Filtrar por dificultad">
+                  <button class="seg-btn active" type="button" data-level="todos">Todo</button>
+                  <button class="seg-btn" type="button" data-level="principiante">Básico</button>
+                  <button class="seg-btn" type="button" data-level="intermedio">Medio</button>
+                  <button class="seg-btn" type="button" data-level="avanzado">Avanzado</button>
+                </div>
+                <span id="resultsCount" class="count-pill" aria-live="polite">18 elementos</span>
+              </div>
+            </div>
+
+            <div id="catalogContainer" class="mac-grid" aria-live="polite"></div>
+
+            <div id="emptyState" class="empty-state" hidden>
+              <p>Sin resultados para ese filtro.</p>
+              <button id="resetFiltersBtn" class="mac-btn" type="button">Mostrar todo</button>
+            </div>
+          </section>
+
+          <!-- VIEW 2: COMPARE (System Settings table style) -->
+          <section id="viewCompare" class="view-pane" hidden>
+            <div class="pane-header">
+              <div>
+                <h1>Comparativa</h1>
+                <p>Diferencias prácticas entre las cinco vías más habituales para crear agentes y automatizaciones.</p>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <table class="mac-table">
+                <thead>
+                  <tr>
+                    <th>Plataforma</th>
+                    <th>Curva inicial</th>
+                    <th>Agentes de IA</th>
+                    <th>Servidor propio</th>
+                    <th>Coste</th>
+                    <th>Ideal para</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>n8n</strong></td>
+                    <td>Media</td>
+                    <td>Nodo AI Agent, memoria, tools y MCP</td>
+                    <td><span class="pill-ok">Sí (Docker)</span></td>
+                    <td>Gratis local o Cloud</td>
+                    <td>Control, privacidad y flujos complejos</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Make</strong></td>
+                    <td>Baja–Media</td>
+                    <td>Módulos LLM, routers y agentes visuales</td>
+                    <td><span class="pill-muted">Solo nube</span></td>
+                    <td>Freemium por créditos</td>
+                    <td>Escenarios visuales rápidos entre SaaS</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Zapier</strong></td>
+                    <td>Muy baja</td>
+                    <td>Agents, Tables y Zaps con IA</td>
+                    <td><span class="pill-muted">Solo nube</span></td>
+                    <td>Freemium; caro en volumen</td>
+                    <td>Conectar apps populares en 10 min</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Dify / Flowise</strong></td>
+                    <td>Media</td>
+                    <td>RAG visual, evaluación y chatbots</td>
+                    <td><span class="pill-ok">Sí (OSS)</span></td>
+                    <td>Gratis local o Cloud</td>
+                    <td>Asistentes sobre documentos propios</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Código propio</strong></td>
+                    <td>Alta (o con IA)</td>
+                    <td>Libertad total, tests y multi-agente</td>
+                    <td><span class="pill-ok">Total</span></td>
+                    <td>Solo API + hosting mínimo</td>
+                    <td>Producto final y máximo ahorro</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- VIEW 3: SELECTOR (macOS System Settings form) -->
+          <section id="viewSelector" class="view-pane" hidden>
+            <div class="pane-header">
+              <div>
+                <h1>Recomendador</h1>
+                <p>Ajusta estas tres preferencias y te indico la ruta más sensata para tu primera prueba.</p>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>Objetivo principal</strong>
+                  <span>¿Qué te apetece probar primero?</span>
+                </div>
+                <div class="segmented wrap" id="wizardGoal">
+                  <button class="seg-btn active" type="button" data-group="goal" data-value="apps">Conectar apps</button>
+                  <button class="seg-btn" type="button" data-group="goal" data-value="agente">Agente IA</button>
+                  <button class="seg-btn" type="button" data-group="goal" data-value="rag">Docs (RAG)</button>
+                  <button class="seg-btn" type="button" data-group="goal" data-value="control">Control total</button>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>Nivel técnico</strong>
+                  <span>¿Con cuánto código te sientes cómodo?</span>
+                </div>
+                <div class="segmented wrap" id="wizardSkill">
+                  <button class="seg-btn active" type="button" data-group="skill" data-value="nocode">Sin código</button>
+                  <button class="seg-btn" type="button" data-group="skill" data-value="medio">Intermedio</button>
+                  <button class="seg-btn" type="button" data-group="skill" data-value="dev">Programando / IA</button>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <strong>Dónde ejecutarlo</strong>
+                  <span>Preferencia de entorno para tus pruebas</span>
+                </div>
+                <div class="segmented wrap" id="wizardHosting">
+                  <button class="seg-btn active" type="button" data-group="hosting" data-value="nube">Nube lista</button>
+                  <button class="seg-btn" type="button" data-group="hosting" data-value="indiferente">Me da igual</button>
+                  <button class="seg-btn" type="button" data-group="hosting" data-value="propio">Local / propio</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="wizardResult" class="recommendation-card" aria-live="polite"></div>
+          </section>
+
+          <!-- VIEW 4: REMINDERS / CHECKLIST -->
+          <section id="viewReminders" class="view-pane" hidden>
+            <div class="pane-header">
+              <div>
+                <h1 class="reminders-title">Recordatorios</h1>
+                <p>Lista de comprobación guardada automáticamente en tu navegador.</p>
+              </div>
+              <div class="rem-progress">
+                <span id="checklistProgress" class="count-pill">0 / 5</span>
+              </div>
+            </div>
+
+            <div class="progress-bar-wrap" aria-hidden="true">
+              <div id="checklistBar" class="progress-bar-fill" style="width: 0%"></div>
+            </div>
+
+            <div class="settings-group">
+              <ul id="checklistList" class="reminders-list"></ul>
+            </div>
+          </section>
+        </main>
+
+        <!-- Right Finder-style Inspector Panel -->
+        <aside id="inspectorPanel" class="mac-inspector" aria-label="Inspector de arquitectura" hidden>
+          <div class="inspector-top">
+            <span class="inspector-kicker">Inspector</span>
+            <button id="inspectorClose" class="tb-icon-btn small" type="button" aria-label="Cerrar inspector" title="Cerrar (Esc)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <div id="inspectorBody" class="inspector-body"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div id="sidebarOverlay" class="sidebar-overlay" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
