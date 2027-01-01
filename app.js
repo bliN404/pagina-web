@@ -1199,11 +1199,15 @@ function initEvents() {
   document.getElementById("sidebarOverlay").addEventListener("click", closeMobileSidebar);
 
   document.getElementById("copySiteLinkBtn").addEventListener("click", async () => {
+    const shareUrl =
+      window.location.protocol === "https:" || window.location.protocol === "http:"
+        ? `${window.location.origin}${window.location.pathname}`
+        : PROFILE.siteUrl;
     try {
-      await navigator.clipboard.writeText(PROFILE.siteUrl);
-      showToast(`Enlace copiado: ${PROFILE.siteUrl}`);
+      await navigator.clipboard.writeText(shareUrl);
+      showToast(`Enlace copiado: ${shareUrl}`);
     } catch {
-      showToast(PROFILE.siteUrl);
+      showToast(shareUrl);
     }
   });
 
